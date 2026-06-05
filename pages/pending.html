@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clearance Pending - Zero Waste</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/donor.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .clearance-card {
+            max-width: 500px;
+            text-align: center;
+            margin: 15vh auto;
+            animation: authPanelIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .status-icon-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+        }
+
+        .status-pulse {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .animate-spin {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-bg"></div>
+    <div class="container">
+        <div class="glass-card clearance-card">
+            <div class="status-icon-container">
+                <div class="status-pulse"></div>
+                <div
+                    style="background: var(--primary-glow); width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;">
+                    <i data-lucide="shield-check" style="width: 50px; height: 50px; color: var(--primary);"></i>
+                </div>
+            </div>
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">Clearance Pending</h2>
+            <p style="color: var(--text-sub); margin-bottom: 2rem;">Your account registration is successful. An
+                administrator is currently reviewing your profile for security clearance.</p>
+
+            <div
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--glass-border);">
+                <div
+                    style="display: flex; align-items: center; gap: 1rem; color: var(--primary); font-size: 0.9rem; font-weight: 700;">
+                    <i data-lucide="loader-2" class="animate-spin" style="width: 18px;"></i>
+                    <span>WAITING FOR ADMIN APPROVAL</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; text-align: left;">
+                    This page will automatically redirect once your account is cleared.
+                </p>
+            </div>
+
+            <button onclick="logout()" class="primary-btn"
+                style="margin-top: 2rem; background: rgba(248, 113, 113, 0.1); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.2); box-shadow: none; width: 100%;">
+                <i data-lucide="log-out"></i>
+                <span>Cancel & Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from '../js/firebase-config.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Listen for status changes
+                onSnapshot(doc(db, "users", user.uid), (doc) => {
+                    const data = doc.data();
+                    if (data && data.status === 'approved') {
+                        if (data.role === 'donor') window.location.href = 'donor.html';
+                        else if (data.role === 'ngo') window.location.href = 'ngo-details.html';
+                    }
+                });
+            } else {
+                window.location.href = '../index.html';
+            }
+        });
+
+        window.logout = () => signOut(auth);
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

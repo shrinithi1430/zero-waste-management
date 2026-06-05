@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Hub - Relief Dashboard</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/ngo.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="main-bg"></div>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i data-lucide="leaf"></i>
+            <span>Zero Waste</span>
+        </div>
+        <div class="nav-links" style="display: flex; align-items: center; gap: 1.5rem;">
+            <div class="profile-chip">
+                <div class="avatar" id="user-avatar">?</div>
+                <span id="user-display" style="font-weight: 600; font-size: 0.9rem;">Organization</span>
+            </div>
+            <button id="logout-btn" class="primary-btn"
+                style="padding: 0.6rem 1.2rem; background: rgba(248, 113, 113, 0.1); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.2); box-shadow: none;">
+                <i data-lucide="log-out" style="width: 18px;"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <div class="ngo-hub-hero">
+            <h2 style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem;">Relief Dashboard</h2>
+            <p style="color: var(--text-sub);">Real-time feed of available surplus food in your vicinity.</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="mini-stat">
+                <span class="value" id="stats-available">0</span>
+                <span class="label">Available</span>
+            </div>
+            <div class="mini-stat">
+                <span class="value" id="stats-accepted">0</span>
+                <span class="label">My Pickups</span>
+            </div>
+            <div class="mini-stat">
+                <span class="value" id="stats-fed">0</span>
+                <span class="label">People Fed</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 2rem; align-items: center; margin-bottom: 2rem;">
+            <h3 style="font-size: 1.5rem; font-weight: 700;">Live Feed</h3>
+            <div style="height: 1px; flex-grow: 1; background: var(--glass-border);"></div>
+            <div
+                style="display: flex; gap: 0.5rem; align-items: center; color: var(--primary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                <span
+                    style="width: 8px; height: 8px; background: var(--primary); border-radius: 50%; display: inline-block; animation: pulse 2s infinite;"></span>
+                Live Updates
+            </div>
+        </div>
+
+        <div id="available-donations-list" class="donations-grid">
+            <!-- Dynamic content loaded via ngo.js -->
+            <div class="empty-state">
+                <i data-lucide="loader-2" class="animate-spin"></i>
+                <p>Syncing with donor network...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="pickup-modal" class="modal-overlay hidden">
+        <div class="modal-glass">
+            <div class="modal-header">
+                <h3>Collection Details</h3>
+                <button class="close-modal" onclick="closeModal('pickup-modal')"><i data-lucide="x"></i></button>
+            </div>
+            <form id="pickup-form" class="modal-body">
+                <input type="hidden" id="pickup-donation-id">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Volunteer Name</label>
+                        <input type="text" id="vol-name" required placeholder="Who is picking up?">
+                    </div>
+                    <div class="input-group">
+                        <label>Volunteer Phone</label>
+                        <input type="tel" id="vol-phone" required placeholder="Contact number">
+                    </div>
+                    <div class="input-group">
+                        <label>Pickup Time</label>
+                        <input type="time" id="pickup-time-conf" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Est. Arrival</label>
+                        <input type="time" id="est-arrival" required>
+                    </div>
+                    <div class="input-group full">
+                        <label>Quantity Collected (kg)</label>
+                        <input type="number" id="collected-kg" required placeholder="Actual amount picked up">
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn full">Confirm Collection <i data-lucide="truck"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dist-modal" class="modal-overlay hidden">
+        <div class="modal-glass">
+            <div class="modal-header">
+                <h3>Redistribution Impact</h3>
+                <button class="close-modal" onclick="closeModal('dist-modal')"><i data-lucide="x"></i></button>
+            </div>
+            <form id="dist-form" class="modal-body">
+                <input type="hidden" id="dist-donation-id">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Area Distributed</label>
+                        <input type="text" id="dist-area" required placeholder="e.g., Central Slums">
+                    </div>
+                    <div class="input-group">
+                        <label>Beneficiaries (People)</label>
+                        <input type="number" id="beneficiaries" required placeholder="Number of people fed">
+                    </div>
+                    <div class="input-group">
+                        <label>Beneficiary Type</label>
+                        <select id="beneficiary-type" required>
+                            <option value="Orphanage">Orphanage</option>
+                            <option value="Old age home">Old age home</option>
+                            <option value="Slum communities">Slum communities</option>
+                            <option value="Shelter homes">Shelter homes</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Distribution Time</label>
+                        <input type="time" id="dist-time" required>
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn full">Confirm Impact <i data-lucide="heart"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-glass {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay:not(.hidden) .modal-glass {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .animate-spin {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script type="module" src="../js/ngo.js"></script>
+    <script>
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+
+</html>

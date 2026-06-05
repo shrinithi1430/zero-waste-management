@@ -1,0 +1,116 @@
+#auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    perspective: 1000px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    animation: authPanelIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes authPanelIn {
+    0% {
+        transform: translateY(40px) rotateX(-5deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0) rotateX(0);
+        opacity: 1;
+    }
+}
+
+.logo-container {
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    width: 64px;
+    height: 64px;
+    color: var(--primary);
+    filter: drop-shadow(0 0 15px var(--primary-glow));
+}
+
+#auth-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    padding: 6px;
+    border-radius: 18px;
+    margin-bottom: 2.5rem;
+}
+
+#auth-toggle button {
+    flex: 1;
+    padding: 0.9rem;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+#auth-toggle button.active-toggle {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 1.25rem;
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+    transition: var(--transition);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.input-with-icon input:focus+i,
+.input-with-icon select:focus+i {
+    color: var(--primary);
+    filter: drop-shadow(0 0 5px var(--primary-glow));
+}
+
+.input-with-icon input,
+.input-with-icon select {
+    width: 100% !important;
+    padding-left: 3.5rem !important;
+    letter-spacing: 0.2px;
+    position: relative;
+}
+
+.role-notice {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: -0.5rem;
+    margin-left: 0.5rem;
+}

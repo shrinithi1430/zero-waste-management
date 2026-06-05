@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Waste - Login / Register</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="main-bg"></div>
+    <div id="app">
+        <section id="auth-section">
+            <div class="glass-card auth-card">
+                <div class="logo-container">
+                    <i data-lucide="leaf" class="logo-icon"></i>
+                    <h1 style="font-weight: 800; font-size: 2.5rem; letter-spacing: -1px;">Zero Waste</h1>
+                    <p style="color: var(--text-sub); font-size: 0.95rem;">Join the mission to end food waste</p>
+                </div>
+
+                <div id="auth-toggle">
+                    <button id="toggle-login" class="active-toggle">Login</button>
+                    <button id="toggle-register">Register</button>
+                </div>
+
+                <form id="login-form" class="auth-form">
+                    <div class="input-with-icon">
+                        <i data-lucide="mail"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-with-icon">
+                        <i data-lucide="lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                        <span>Sign In</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+
+                <form id="register-form" class="auth-form hidden">
+                    <div class="input-with-icon">
+                        <i data-lucide="user"></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-with-icon">
+                        <i data-lucide="mail"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-with-icon">
+                        <i data-lucide="phone"></i>
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="input-with-icon">
+                        <i data-lucide="map-pin"></i>
+                        <input type="text" placeholder="Location Address" required>
+                    </div>
+                    <div class="input-with-icon">
+                        <i data-lucide="users"></i>
+                        <select id="role-select" required>
+                            <option value="" disabled selected>Select Your Role</option>
+                            <option value="donor">Food Donor</option>
+                            <option value="ngo">NGO / Relief Organization</option>
+                        </select>
+                    </div>
+                    <div class="input-with-icon">
+                        <i data-lucide="lock"></i>
+                        <input type="password" placeholder="Create Password" required>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                        <span>Create Account</span>
+                        <i data-lucide="user-plus"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="../js/auth.js"></script>
+    <script>
+        // Trigger icons immediately and on state change
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+
+</html>

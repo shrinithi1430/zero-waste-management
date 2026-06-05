@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Zero Waste</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/donor.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="main-bg"></div>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i data-lucide="leaf"></i>
+            <span>Zero Waste</span>
+        </div>
+        <div class="nav-links" style="display: flex; align-items: center; gap: 1.5rem;">
+            <div class="profile-chip">
+                <div class="avatar" id="user-avatar">?</div>
+                <span id="user-display" style="font-weight: 600; font-size: 0.9rem;">Donor</span>
+            </div>
+            <button id="logout-btn" class="primary-btn"
+                style="padding: 0.6rem 1.2rem; background: rgba(248, 113, 113, 0.1); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.2); box-shadow: none;">
+                <i data-lucide="log-out" style="width: 18px;"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <div class="donor-hero">
+            <h2>Share Abundance</h2>
+            <p>Fill in the details below to list your surplus food and support those in need.</p>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 2rem;">
+            <!-- Wizard Steps Indicator -->
+            <div class="wizard-steps">
+                <div class="step-item active" id="step-indicator-1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Donor</span>
+                </div>
+                <div class="step-item" id="step-indicator-2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Food</span>
+                </div>
+                <div class="step-item" id="step-indicator-3">
+                    <div class="step-number">3</div>
+                    <span class="step-label">Consent</span>
+                </div>
+            </div>
+
+            <form id="donation-form" class="auth-form">
+                <!-- STEP 1: Donor / Function Details -->
+                <div class="form-step active" id="step-1">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 1: Donor / Function Details</h3>
+                    <div class="grid-form">
+                        <div class="input-container">
+                            <label>Mahal / Function Hall Name</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="building"></i>
+                                <input type="text" placeholder="Enter hall name" required id="mahal-name">
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Event Type</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="calendar"></i>
+                                <select id="event-type" required>
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Reception">Reception</option>
+                                    <option value="Engagement">Engagement</option>
+                                    <option value="Festival">Festival</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Organizer Name</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="user"></i>
+                                <input type="text" placeholder="Name of organizer" required id="organizer-name">
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Contact Person Name</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="user-check"></i>
+                                <input type="text" placeholder="Primary contact name" required id="contact-person">
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Phone Number (Primary)</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="phone"></i>
+                                <input type="tel" placeholder="Mobile number" required id="primary-phone">
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Alternate Phone Number (Optional)</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="phone-forwarded"></i>
+                                <input type="tel" placeholder="Backup phone number" id="alt-phone">
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Email (Optional)</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="mail"></i>
+                                <input type="email" placeholder="Email address" id="donor-email">
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label>Area / City</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="map"></i>
+                                <input type="text" placeholder="Enter city" required id="area-city">
+                            </div>
+                        </div>
+                        <div class="input-container" style="grid-column: span 2;">
+                            <label>Mahal Address</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="map-pin"></i>
+                                <input type="text" placeholder="Full address for pickup" required id="mahal-address">
+                            </div>
+                        </div>
+                        <div class="input-container" style="grid-column: span 2;">
+                            <label>Landmark (Optional)</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="flag"></i>
+                                <input type="text" placeholder="Nearby landmark" id="landmark">
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+                        <button type="button" class="primary-btn prev-step"
+                            style="background: rgba(255,255,255,0.05); color: var(--text-sub); border: 1px solid var(--glass-border); visibility: hidden;">
+                            <i data-lucide="arrow-left"></i> <span>Back</span>
+                        </button>
+                        <button type="button" class="primary-btn next-step" style="width: auto; min-width: 150px;">
+                            <span>Next</span> <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Food Details -->
+                <div class="form-step" id="step-2">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 2: Food Details</h3>
+                    <div class="grid-form">
+                        <div class="input-container">
+                            <label>Food Type Available</label>
+                            <select id="food-type-category" required>
+                                <option value="Veg">Veg</option>
+                                <option value="Non-Veg">Non-Veg</option>
+                                <option value="Both">Both</option>
+                            </select>
+                        </div>
+                        <div class="input-container">
+                            <label>Veg Servings (Persons)</label>
+                            <input type="number" placeholder="Serves how many?" id="veg-quantity">
+                        </div>
+                        <div class="input-container">
+                            <label>Non-Veg Servings (Persons)</label>
+                            <input type="number" placeholder="Serves how many?" id="nonveg-quantity">
+                        </div>
+                        <div class="input-container">
+                            <label>Approx Total Quantity (Kg)</label>
+                            <input type="number" placeholder="Total kg" id="total-kg">
+                        </div>
+                        <div class="input-container">
+                            <label>Food Cooked Time</label>
+                            <input type="datetime-local" required id="cooked-time">
+                        </div>
+                        <div class="input-container">
+                            <label>Service Ended Time</label>
+                            <input type="datetime-local" required id="service-end-time">
+                        </div>
+                        <div class="input-container" style="grid-column: span 2;">
+                            <label>Food Prepared By</label>
+                            <select id="prepared-by" required>
+                                <option value="Mahal Kitchen">Mahal Kitchen</option>
+                                <option value="Caterer">Caterer</option>
+                                <option value="Hotel/Restaurant">Hotel / Restaurant</option>
+                            </select>
+                        </div>
+
+                        <!-- Hotel Details (Conditional) -->
+                        <div id="hotel-details" class="hotel-details-section hidden">
+                            <h4 style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--secondary);">Hotel Details
+                            </h4>
+                            <div class="grid-form">
+                                <div class="input-container">
+                                    <label>Hotel Name</label>
+                                    <input type="text" id="hotel-name">
+                                </div>
+                                <div class="input-container">
+                                    <label>Hotel Address</label>
+                                    <input type="text" id="hotel-address">
+                                </div>
+                                <div class="input-container">
+                                    <label>Contact Person</label>
+                                    <input type="text" id="hotel-contact">
+                                </div>
+                                <div class="input-container">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="hotel-phone">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-container">
+                            <label>Storage & Packing</label>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;"><input type="checkbox"
+                                        id="hygienic"> Hygienic?</label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;"><input type="checkbox"
+                                        id="packed"> Packed?</label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;"><input type="checkbox"
+                                        id="containers"> Containers?</label>
+                            </div>
+                        </div>
+
+                        <div class="input-container">
+                            <label>Preferred Pickup Time</label>
+                            <input type="datetime-local" id="pickup-time">
+                        </div>
+                        <div class="input-container">
+                            <label>Immediate Pickup Required?</label>
+                            <select id="immediate-pickup">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                        <button type="button" class="primary-btn prev-step"
+                            style="background: rgba(255,255,255,0.05); color: var(--text-sub); border: 1px solid var(--glass-border);">
+                            <i data-lucide="arrow-left"></i> <span>Back</span>
+                        </button>
+                        <button type="button" class="primary-btn next-step" style="width: auto; min-width: 150px;">
+                            <span>Next</span> <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Consent & Declaration -->
+                <div class="form-step" id="step-3">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 3: Consent & Declaration</h3>
+
+                    <div class="consent-list">
+                        <label class="consent-item">
+                            <input type="checkbox" required id="consent-safe">
+                            <span class="consent-text">Food prepared today & safe for redistribution</span>
+                        </label>
+                        <label class="consent-item">
+                            <input type="checkbox" required id="consent-hygienic">
+                            <span class="consent-text">Hygienically stored & not spoiled</span>
+                        </label>
+                        <label class="consent-item">
+                            <input type="checkbox" required id="consent-liability">
+                            <span class="consent-text">I donate without liability after pickup</span>
+                        </label>
+                        <label class="consent-item">
+                            <input type="checkbox" required id="consent-permit">
+                            <span class="consent-text">I permit redistribution to needy communities</span>
+                        </label>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                        <button type="button" class="primary-btn prev-step"
+                            style="background: rgba(255,255,255,0.05); color: var(--text-sub); border: 1px solid var(--glass-border);">
+                            <i data-lucide="arrow-left"></i> <span>Back</span>
+                        </button>
+                        <button type="submit" class="primary-btn"
+                            style="width: auto; min-width: 200px; background: var(--success);">
+                            <span>Submit Donation</span> <i data-lucide="check-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="section-header">
+            <h3>Recent Contributions</h3>
+            <div style="height: 1px; flex-grow: 1; background: var(--glass-border); margin: 0 2rem;"></div>
+        </div>
+
+        <div id="donor-donations-list" class="donations-grid">
+            <!-- Dynamic content loaded via donor.js -->
+            <div class="empty-state">
+                <i data-lucide="package-open"></i>
+                <p>No active donations found. Start by filling the form above.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/donor.js"></script>
+    <script>
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+
+</html>

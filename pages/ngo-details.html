@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Onboarding - Zero Waste</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/ngo.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="main-bg"></div>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i data-lucide="leaf"></i>
+            <span>Zero Waste</span>
+        </div>
+        <div class="nav-links">
+            <button id="logout-btn" class="primary-btn"
+                style="padding: 0.6rem 1.2rem; background: rgba(248, 113, 113, 0.1); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.2); box-shadow: none;">
+                <i data-lucide="log-out" style="width: 18px;"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <div class="glass-card onboarding-card">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div
+                    style="width: 80px; height: 80px; background: var(--primary-glow); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <i data-lucide="building-2" style="width: 40px; height: 40px; color: var(--primary);"></i>
+                </div>
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">NGO Registration</h2>
+                <p style="color: var(--text-sub);">Provide your organization's details to join our relief network.</p>
+            </div>
+
+            <form id="ngo-details-form" class="auth-form">
+                <div class="grid-form">
+                    <div class="input-container">
+                        <label>Organization Name</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="home"></i>
+                            <input type="text" placeholder="Official NGO Name" required id="ngo-name">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label>Lead Coordinator</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="user"></i>
+                            <input type="text" placeholder="Contact Person Name" required id="ngo-contact">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label>Logistics Mode</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="truck"></i>
+                            <select id="ngo-pickup" required>
+                                <option value="yes">Self-Pickup (We have vehicles)</option>
+                                <option value="no">Delivery Required (Need support)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label>Service Area</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="map"></i>
+                            <input type="text" placeholder="City or District" required>
+                        </div>
+                    </div>
+                    <div class="input-container" style="grid-column: span 2;">
+                        <label>Operating Center Location</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="map-pin"></i>
+                            <input type="text" placeholder="Full office/hub address" required id="ngo-location">
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; margin-top: 3rem;">
+                    <button type="submit" class="primary-btn" style="min-width: 300px;">
+                        <span>Initialize Profile</span>
+                        <i data-lucide="save"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/ngo.js"></script>
+    <script>
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+
+</html>
